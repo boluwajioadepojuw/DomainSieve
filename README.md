@@ -6,6 +6,12 @@ A phishing-domain sieve for a small SOC: every day it downloads the Newly
 Registered Domains feed, keeps the domains that look like brand
 impersonation, and turns them into Suricata rules the gateway can load.
 
+## Status
+
+Standalone tool. The feed processor, rule builder and tests run end to end.
+It is not wired into SOCAtelier: the lab gateway does not load these rules
+automatically yet.
+
 ## How it works
 
 1. sieve_feed_processor.py downloads the daily NRD list and builds a
@@ -53,7 +59,7 @@ See docs/sample-run.txt for a real run against the feed.
 
 ## Related projects
 
-- [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) - the SOC lab whose gateway loads these rules
+- [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) - the SOC lab whose gateway could load these rules in a future integration (not wired today)
 - [SigScope](https://github.com/boluwajioadepojuw/SigScope) - ATT&CK coverage gate for the Sigma rules behind the detections
 - [SplunkHarbor](https://github.com/boluwajioadepojuw/SplunkHarbor) - Splunk ingestion for the same telemetry
 - [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) - IOC enrichment for the indicators these rules surface
