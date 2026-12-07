@@ -52,20 +52,22 @@ def build_rules(domains: list, start_sid: int) -> list:
     rules = []
     sid = start_sid
     for domain in domains:
-        escaped = domain.replace(".", "\\.")
+        # Suricata content is a literal byte match, not a regex. Escaping the
+        # dots produces invalid rules ("'\' has to be escaped") and was the
+        # reason the generated file loaded zero signatures.
         rules.append(
             f'alert dns any any -> any any (msg:"SIEVE typosquat lookup {domain}"; '
-            f'dns.query; content:".{escaped}"; nocase; sid:{sid}; rev:1;)'
+            f'dns.query; content:"{domain}"; nocase; sid:{sid}; rev:1;)'
         )
         sid += 1
         rules.append(
             f'alert tls any any -> any any (msg:"SIEVE TLS SNI {domain}"; '
-            f'tls.sni; content:"{escaped}"; nocase; sid:{sid}; rev:1;)'
+            f'tls.sni; content:"{domain}"; nocase; sid:{sid}; rev:1;)'
         )
         sid += 1
         rules.append(
             f'alert http any any -> any any (msg:"SIEVE http host {domain}"; '
-            f'http.host; content:"{escaped}"; nocase; sid:{sid}; rev:1;)'
+            f'http.host; content:"{domain}"; sid:{sid}; rev:1;)'
         )
         sid += 1
     return rules, sid

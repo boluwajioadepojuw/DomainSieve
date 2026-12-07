@@ -27,3 +27,11 @@ def test_build_rules_counts():
     assert len(rules) == 3
     assert next_sid == 6000005
     assert "SIEVE" in rules[0]
+
+
+def test_content_is_literal_domain_not_escaped_regex():
+    rules, _ = build_rules(["paypa1.com"], 6000002)
+    assert 'content:"paypa1.com"' in rules[0]
+    assert 'content:"paypa1.com"' in rules[1]
+    assert 'content:"paypa1.com"' in rules[2]
+    assert "\\." not in "\n".join(rules)

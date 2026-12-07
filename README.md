@@ -8,9 +8,10 @@ impersonation, and turns them into Suricata rules the gateway can load.
 
 ## Status
 
-Standalone tool. The feed processor, rule builder and tests run end to end.
-It is not wired into SOCAtelier: the lab gateway does not load these rules
-automatically yet.
+The feed processor, rule builder and tests run end to end. SOCAtelier includes
+a loader script that validates these rules with Suricata and stages them into
+the vm-lab gateway rules file. Staging is manual; the gateway loads the block
+on its next start or reload.
 
 ## How it works
 
@@ -59,7 +60,7 @@ See docs/sample-run.txt for a real run against the feed.
 
 ## Related projects
 
-- [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) - the SOC lab whose gateway could load these rules in a future integration (not wired today)
+- [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) - the SOC lab with a loader that stages these rules into its Suricata gateway
 - [SigScope](https://github.com/boluwajioadepojuw/SigScope) - ATT&CK coverage gate for the Sigma rules behind the detections
 - [SplunkHarbor](https://github.com/boluwajioadepojuw/SplunkHarbor) - Splunk ingestion for the same telemetry
 - [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) - IOC enrichment for the indicators these rules surface
