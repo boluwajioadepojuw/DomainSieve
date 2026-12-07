@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml)
 
-A phishing-domain sieve for a small SOC: every day it downloads the Newly
-Registered Domains feed, keeps the domains that look like brand
+A phishing-domain sieve for a small SOC: when run, it downloads the current
+Newly Registered Domains feed, keeps the domains that look like brand
 impersonation, and turns them into Suricata rules the gateway can load.
 
 ## Status
